@@ -1,3 +1,10 @@
+"""
+Prompt templates for strategy planning tasks.
+
+This module contains the prompt templates used by the StrategyPlannerAgent
+to select optimal algorithmic approaches based on problem characteristics.
+"""
+
 STRATEGY_PLANNING_PROMPT = """Analyze the following LeetCode problem and determine the best algorithmic strategy.
 
 Problem Analysis:

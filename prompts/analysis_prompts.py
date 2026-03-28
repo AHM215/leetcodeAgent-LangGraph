@@ -1,3 +1,10 @@
+"""
+Prompt templates for problem analysis tasks.
+
+This module contains the prompt templates used by the ProblemAnalystAgent
+to extract structured information from LeetCode problem descriptions.
+"""
+
 PROBLEM_ANALYSIS_PROMPT = """
 You are an expert competitive programmer analyzing a LeetCode problem.
 
@@ -27,4 +34,3 @@ You MUST respond with ONLY a valid JSON object in this exact format:
 Do NOT include any text before or after the JSON. Do NOT use markdown code blocks.
 Return ONLY the JSON object.
 """
-

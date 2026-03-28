@@ -1,42 +1,12 @@
-# --- Core ML / Embeddings ---
-# sentence-transformers==5.0.0
+# Production dependencies for LeetCode Agent LangGraph
+# Generated from pyproject.toml - install with: pip install -r requirements.txt
 
-# --- Environment ---
-python-dotenv==1.1.1
-pyyaml==6.0.2
-
-# --- LangChain Ecosystem (keep versions aligned) ---
-langchain
-langchain-core
-langchain-community
-langchain-text-splitters
-langchain-litellm
-langchain-ollama
-
-# --- LangGraph ---
-langgraph
-langgraph-checkpoint
-langgraph-prebuilt
-langgraph-sdk
-
-# --- LLM Gateway ---
-litellm==1.44.28
-litellm[proxy]
-
-# --- Observability ---
-langfuse>=2.0.0,<3.0.0
-
-# --- UI ---
-streamlit==1.37.1
-panel==1.7.5
-beautifulsoup4
-
-# --- Utils ---
-jaro-winkler==2.0.3
-pydantic
-
-# --- Data / Visualization ---
-seaborn==0.13.2
-matplotlib==3.9.0
-pandas==2.2.2
-numpy==1.26.4
+langgraph>=0.0.40
+langchain-ollama>=0.1.0
+langchain-core>=0.1.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+PyYAML>=6.0.0
+tenacity>=8.2.0

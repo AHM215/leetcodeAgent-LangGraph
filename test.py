@@ -1,7 +1,9 @@
 # test.py
-import os
-from integrations.leetcode_apis.client import LeetCodeAPI  # make sure client.py and test.py are in same folder
 from config.settings import Settings
+from integrations.leetcode_apis.client import (
+    LeetCodeAPI,  # make sure client.py and test.py are in same folder
+)
+
 # Load session info from environment variables
 
 LEETCODE_SESSION = Settings().leetcode_session

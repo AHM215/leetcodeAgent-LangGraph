@@ -1,26 +1,92 @@
-from pydantic_settings import BaseSettings
+"""
+Application settings with environment-based configuration.
+
+This module provides secure configuration management using pydantic-settings.
+All sensitive values (credentials) must be provided via environment variables.
+"""
+
+from pydantic import Field, validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    # API Keys
-    leetcode_session: str = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfYXV0aF91c2VyX2lkIjoiNjM3MzE4NyIsIl9hdXRoX3VzZXJfYmFja2VuZCI6ImFsbGF1dGguYWNjb3VudC5hdXRoX2JhY2tlbmRzLkF1dGhlbnRpY2F0aW9uQmFja2VuZCIsIl9hdXRoX3VzZXJfaGFzaCI6IjA4Y2M1Y2M3ZDk2Njg5YjdlM2Q2NGVkYmMxN2QwNTRhNWVjOWJjYzQzYmJhZmFhMDhjZDQ3NWY5NzlmNmJhNzgiLCJzZXNzaW9uX3V1aWQiOiJkOTE0YThlYyIsImlkIjo2MzczMTg3LCJlbWFpbCI6ImFobWVkLmhhZ3JhczIxNUBnbWFpbC5jb20iLCJ1c2VybmFtZSI6IkFITTIxNSIsInVzZXJfc2x1ZyI6IkFITTIxNSIsImF2YXRhciI6Imh0dHBzOi8vYXNzZXRzLmxlZXRjb2RlLmNvbS91c2Vycy9hdmF0YXJzL2F2YXRhcl8xNjg3NTYxMTcxLnBuZyIsInJlZnJlc2hlZF9hdCI6MTc3NDQyMDAwOCwiaXAiOiI0NS4yNDIuMjAzLjEwIiwiaWRlbnRpdHkiOiJkMThlNzMxMzdkMjFhNWY5YzkwZWVmNDUzMDJiOGZmMSIsImRldmljZV93aXRoX2lwIjpbIjVhMzMxYWI4OWVhZmVmOGI4NjFlZWY1ZmI4NWJiZjQ3IiwiNDUuMjQyLjIwMy4xMCJdfQ.TEVDzhOgJm0-vMfjP9p4aEwZC7xUjY2lGTk5ECvlORI"
-    csrftoken: str = "huq0q7qY11n5FumyY6oLF9sfALTJD4at"
-    
-    # Solver settings
-    max_attempts: int = 3
-    default_language: str = "cpp"
-    output_dir: str = "leetcode_solutions"
-    
-    # LLM settings
-    model_name: str = "ollama/qwen3:4b"
-    temperature: float = 0.1
-    
-    # Checkpoint settings
-    use_checkpoints: bool = True
-    checkpoint_db: str = "./checkpoints/leetcode.db"
-    
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
+    """
+    Application settings loaded from environment variables and .env file.
 
+    Required environment variables:
+    - LEETCODE_SESSION: LeetCode authentication session token
+    - LEETCODE_CSRFTOKEN: LeetCode CSRF token
+
+    Optional environment variables have sensible defaults.
+    """
+
+    # Required credentials (no defaults - must be provided via environment)
+    leetcode_session: str = Field(..., description="LeetCode session token from browser cookies")
+    csrftoken: str = Field(
+        ..., alias="LEETCODE_CSRFTOKEN", description="LeetCode CSRF token from browser cookies"
+    )
+
+    # Solver settings with defaults
+    max_attempts: int = Field(
+        default=3, ge=1, le=10, description="Maximum code generation retry attempts"
+    )
+    default_language: str = Field(
+        default="cpp", description="Default programming language for solutions"
+    )
+    output_dir: str = Field(
+        default="leetcode_solutions", description="Directory for saving solution files"
+    )
+
+    # LLM settings with defaults
+    model_name: str = Field(
+        default="ollama/qwen3:4b", description="LLM model identifier for Ollama"
+    )
+    temperature: float = Field(
+        default=0.1, ge=0.0, le=2.0, description="LLM temperature for code generation"
+    )
+
+    # Checkpoint settings with defaults
+    use_checkpoints: bool = Field(default=True, description="Enable LangGraph checkpointing")
+    checkpoint_db: str = Field(
+        default="./checkpoints/leetcode.db", description="SQLite database path for checkpoints"
+    )
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",  # Ignore unknown environment variables
+    )
+
+    @validator("default_language")
+    def validate_language(cls, v):
+        """Validate that the default language is supported by LeetCode."""
+        supported_languages = {
+            "cpp",
+            "java",
+            "python",
+            "python3",
+            "c",
+            "csharp",
+            "javascript",
+            "typescript",
+            "php",
+            "swift",
+            "kotlin",
+            "dart",
+            "golang",
+            "ruby",
+            "scala",
+            "rust",
+            "racket",
+            "erlang",
+            "elixir",
+        }
+        if v not in supported_languages:
+            raise ValueError(f"Unsupported language: {v}. Must be one of {supported_languages}")
+        return v
+
+
+# Singleton settings instance
+# This will raise ValidationError if required environment variables are missing
 settings = Settings()

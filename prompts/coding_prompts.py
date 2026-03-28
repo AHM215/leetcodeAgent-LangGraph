@@ -1,3 +1,10 @@
+"""
+Prompt templates for code generation tasks.
+
+This module contains the prompt templates used by the CodeWriterAgent
+to generate executable code solutions based on problem analysis and strategy.
+"""
+
 CODING_PROMPT = """
 Implement a complete, correct solution using the selected strategy:
 **Implementation Requirements:**

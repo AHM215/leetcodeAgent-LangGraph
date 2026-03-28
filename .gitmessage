@@ -1,0 +1,32 @@
+# <type>: <description>
+#
+# <body>
+#
+# <footer>
+
+# Type can be one of:
+#   feat:     A new feature
+#   fix:      A bug fix
+#   docs:     Documentation only changes
+#   style:    Changes that do not affect the meaning of the code
+#   refactor: A code change that neither fixes a bug nor adds a feature
+#   perf:     A code change that improves performance
+#   test:     Adding missing tests or correcting existing tests
+#   build:    Changes that affect the build system or external dependencies
+#   ci:       Changes to CI configuration files and scripts
+#   chore:    Other changes that don't modify src or test files
+#   revert:   Reverts a previous commit
+#
+# Examples:
+#   feat: add retry logic to LeetCode API calls
+#   fix: resolve state mutation in testing nodes
+#   docs: update README with installation instructions
+#   refactor: extract common agent functionality to base class
+#   test: add unit tests for conditional edge logic
+#
+# Remember to:
+# - Use the imperative mood in the subject line
+# - Keep the subject line under 50 characters
+# - Separate subject from body with a blank line
+# - Wrap the body at 72 characters
+# - Use the body to explain what and why vs. how
